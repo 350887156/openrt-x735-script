@@ -1,0 +1,33 @@
+# Geekworm X735 power & fan management (luci-app-x735)
+# Board pin presets:
+#   v1.0          : shutdown=GPIO4, boot=GPIO17, soft-off=GPIO18, no PWM fan
+#   v2.1/v2.5/v3.0: shutdown=GPIO5, boot=GPIO12, soft-off=GPIO20, fan PWM=GPIO13
+#   (fan PWM pin is fixed by the pwm-2chan,pin2=13 overlay in /boot/config.txt)
+
+config global 'global'
+	option board 'v2.5'
+	option gpiochip 'gpiochip0'
+
+config power 'power'
+	option enabled '1'
+	option shutdown_pin '5'
+	option boot_pin '12'
+	option reboot_ms '200'
+	option poweroff_ms '600'
+
+config softoff 'softoff'
+	option button_pin '20'
+	option hold_s '4'
+
+config fan 'fan'
+	option enabled '1'
+	option pwmchip 'pwmchip0'
+	option channel '1'
+	option freq '2000'
+	option interval '5'
+	list bands '25=40'
+	list bands '40=45'
+	list bands '50=50'
+	list bands '60=70'
+	list bands '70=80'
+	list bands '75=100'

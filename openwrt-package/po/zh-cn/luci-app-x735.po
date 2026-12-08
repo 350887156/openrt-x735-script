@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-x735\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: htdocs/luci-static/resources/view/x735.js
+msgid "X735 Power & Fan"
+msgstr "X735 电源与风扇"
+
+msgid "Geekworm X735 safe shutdown, power button daemon and temperature controlled PWM fan."
+msgstr "Geekworm X735 安全关机、按键电源守护与温控 PWM 风扇。"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "exported"
+msgstr "已导出"
+
+msgid "not exported"
+msgstr "未导出"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "CPU temperature"
+msgstr "CPU 温度"
+
+msgid "Fan duty cycle"
+msgstr "风扇占空比"
+
+msgid "PWM chip / channel"
+msgstr "PWM 芯片 / 通道"
+
+msgid "PWM frequency"
+msgstr "PWM 频率"
+
+msgid "Fan control service"
+msgstr "风扇控制服务"
+
+msgid "Power button daemon"
+msgstr "按键电源守护"
+
+msgid "Shutdown pin level"
+msgstr "关机引脚电平"
+
+msgid "Restart services"
+msgstr "重启服务"
+
+msgid "Services restarted"
+msgstr "服务已重启"
+
+msgid "Restart failed: %s"
+msgstr "重启失败：%s"
+
+msgid "Service restart failed: %s"
+msgstr "服务重启失败：%s"
+
+msgid "Board"
+msgstr "扩展板"
+
+msgid "X735 board version"
+msgstr "X735 板卡版本"
+
+msgid "Choosing a version fills in the default pins below. V1.0 has no PWM fan header."
+msgstr "选择版本会自动填充下面的默认引脚。V1.0 没有 PWM 风扇接口。"
+
+msgid "X735 V1.0 (no PWM fan)"
+msgstr "X735 V1.0（无 PWM 风扇）"
+
+msgid "GPIO chip"
+msgstr "GPIO 芯片"
+
+msgid "Chip name from \"gpiodetect\"; gpiochip0 on all current Raspberry Pi models."
+msgstr "取自 \"gpiodetect\" 输出的芯片名；当前各型树莓派均为 gpiochip0。"
+
+msgid "Watches the on-board button: short press reboots, longer press turns the board off."
+msgstr "监控板载按键：短按重启，长按关机。"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Shutdown signal pin (BCM)"
+msgstr "关机信号引脚（BCM）"
+
+msgid "GPIO5 on V2.1/V2.5/V3.0, GPIO4 on V1.0."
+msgstr "V2.1/V2.5/V3.0 为 GPIO5，V1.0 为 GPIO4。"
+
+msgid "Boot signal pin (BCM)"
+msgstr "启动信号引脚（BCM）"
+
+msgid "GPIO12 on V2.1/V2.5/V3.0, GPIO17 on V1.0."
+msgstr "V2.1/V2.5/V3.0 为 GPIO12，V1.0 为 GPIO17。"
+
+msgid "Reboot pulse threshold (ms)"
+msgstr "重启脉宽阈值（毫秒）"
+
+msgid "Button held longer than this (but shorter than the poweroff threshold) triggers a reboot."
+msgstr "按键时长超过该值（且小于关机阈值）时触发重启。"
+
+msgid "Poweroff pulse threshold (ms)"
+msgstr "关机脉宽阈值（毫秒）"
+
+msgid "Button held longer than this triggers a safe shutdown."
+msgstr "按键时长超过该值时触发安全关机。"
+
+msgid "Software shutdown"
+msgstr "软件关机"
+
+msgid "Settings used by the \"x735off\" command line tool."
+msgstr "命令行工具 \"x735off\" 使用的设置。"
+
+msgid "Soft-off button pin (BCM)"
+msgstr "软关机按钮引脚（BCM）"
+
+msgid "GPIO20 on V2.1/V2.5/V3.0, GPIO18 on V1.0."
+msgstr "V2.1/V2.5/V3.0 为 GPIO20，V1.0 为 GPIO18。"
+
+msgid "Hold time (seconds)"
+msgstr "保持时间（秒）"
+
+msgid "How long the soft-off pin is held high."
+msgstr "软关机引脚拉高的持续时间。"
+
+msgid "Fan control"
+msgstr "风扇控制"
+
+msgid "Requires \"dtoverlay=pwm-2chan,pin2=13,func2=4\" in /boot/config.txt (pwmchip2 on Raspberry Pi 5)."
+msgstr "需要在 /boot/config.txt 中添加 \"dtoverlay=pwm-2chan,pin2=13,func2=4\"（树莓派 5 用 pwmchip2）。"
+
+msgid "PWM chip"
+msgstr "PWM 芯片"
+
+msgid "pwmchip0 on Pi 0-4, pwmchip2 on Pi 5."
+msgstr "Pi 0-4 为 pwmchip0，Pi 5 为 pwmchip2。"
+
+msgid "PWM channel"
+msgstr "PWM 通道"
+
+msgid "PWM frequency (Hz)"
+msgstr "PWM 频率（Hz）"
+
+msgid "Polling interval (seconds)"
+msgstr "轮询间隔（秒）"
+
+msgid "Fan curve (temperature = duty)"
+msgstr "风扇曲线（温度 = 占空比）"
+
+msgid "The highest matching band wins; below the lowest band the fan stops. Example: 60=70"
+msgstr "取满足温度条件的最高一档；低于最低档时风扇停转。示例：60=70"
+
+msgid "Format: temperature=duty, e.g. 60=70"
+msgstr "格式：温度=占空比，例如 60=70"
+
+msgid "Duty must be 0-100"
+msgstr "占空比必须在 0-100 之间"
+
+msgid "Must be a number"
+msgstr "必须是数字"

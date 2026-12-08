@@ -1,0 +1,18 @@
+{
+	"admin/system/x735": {
+		"title": "X735 Power & Fan",
+		"order": 70,
+		"action": {
+			"type": "view",
+			"path": "x735"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-x735"
+			],
+			"uci": {
+				"x735": true
+			}
+		}
+	}
+}

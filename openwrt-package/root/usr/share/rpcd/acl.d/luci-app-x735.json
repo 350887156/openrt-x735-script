@@ -1,0 +1,31 @@
+{
+	"luci-app-x735": {
+		"description": "Grant access to X735 power and fan management",
+		"read": {
+			"ubus": {
+				"luci.x735": [
+					"get_status"
+				]
+			},
+			"uci": [
+				"x735"
+			],
+			"cgi-io": [
+				"exec"
+			],
+			"file": {
+				"/etc/init.d/x735": [
+					"exec"
+				],
+				"/etc/init.d/x735 *": [
+					"exec"
+				]
+			}
+		},
+		"write": {
+			"uci": [
+				"x735"
+			]
+		}
+	}
+}

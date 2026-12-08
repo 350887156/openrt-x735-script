@@ -1,0 +1,14 @@
+#!/bin/sh
+# Ensure the required x735 sections exist (safety net for upgrades or
+# partially deleted configs; option defaults are applied by the scripts).
+
+[ -f /etc/config/x735 ] || touch /etc/config/x735
+
+uci -q get x735.global  >/dev/null 2>&1 || uci -q set x735.global=global
+uci -q get x735.power   >/dev/null 2>&1 || uci -q set x735.power=power
+uci -q get x735.softoff >/dev/null 2>&1 || uci -q set x735.softoff=softoff
+uci -q get x735.fan     >/dev/null 2>&1 || uci -q set x735.fan=fan
+
+uci -q commit x735
+
+exit 0

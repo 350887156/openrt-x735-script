@@ -1,0 +1,5 @@
+.DS_Store
+.zcode/
+openwrt-package/*.ipk
+openwrt-package/lmo/
+__pycache__/

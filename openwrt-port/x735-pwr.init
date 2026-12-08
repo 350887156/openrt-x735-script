@@ -1,0 +1,20 @@
+#!/bin/sh /etc/rc.common
+# X735 power management & safe shutdown daemon
+# procd port of x735-pwr.service (ExecStart=/usr/local/bin/xPWR.sh 0 5 12)
+
+USE_PROCD=1
+START=99
+STOP=10
+
+GPIOCHIP=gpiochip0
+SHUTDOWN_PIN=5    # X735 V2.1/V2.5/V3.0 (V1.0 uses 4)
+BOOT_PIN=12       # X735 V2.1/V2.5/V3.0 (V1.0 uses 17)
+
+start_service() {
+    procd_open_instance
+    procd_set_param command /bin/bash /etc/x735/xPWR.sh "$GPIOCHIP" "$SHUTDOWN_PIN" "$BOOT_PIN"
+    procd_set_param respawn 3600 5 0
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_close_instance
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# X735 software safe shutdown (OpenWrt port of the 'x735off' alias)
+# X735 V2.1/V2.5/V3.0 uses button pin 20 (V1.0 uses 18)
+exec /bin/bash /etc/x735/xSoft.sh gpiochip0 20

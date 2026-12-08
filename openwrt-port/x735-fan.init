@@ -1,0 +1,17 @@
+#!/bin/sh /etc/rc.common
+# X735 PWM fan speed daemon
+# procd port of x735-fan.service (ExecStart=/usr/local/bin/x735-fan.sh)
+# Requires 'dtoverlay=pwm-2chan,pin2=13,func2=4' in /boot/config.txt
+
+USE_PROCD=1
+START=98
+STOP=15
+
+start_service() {
+    procd_open_instance
+    procd_set_param command /bin/bash /etc/x735/x735-fan.sh
+    procd_set_param respawn 3600 5 0
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_close_instance
+}

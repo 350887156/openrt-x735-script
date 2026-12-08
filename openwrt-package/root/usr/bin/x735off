@@ -1,0 +1,3 @@
+#!/bin/sh
+# X735 software safe shutdown (reads pins from /etc/config/x735)
+exec /bin/bash /etc/x735/xSoft.sh "$@"
