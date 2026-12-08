@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 PKG_NAME=luci-app-x735
 VERSION=1.0.0
-RELEASE=3
+RELEASE=5
 IPK=${PKG_NAME}_${VERSION}-${RELEASE}_all.ipk
 
 PY=$(command -v python3 || command -v python)
@@ -26,7 +26,12 @@ cp -R root/. "$ST/data/"
 mkdir -p "$ST/data/www/luci-static/resources/view"
 cp htdocs/luci-static/resources/view/x735.js "$ST/data/www/luci-static/resources/view/"
 mkdir -p "$ST/data/usr/share/luci/i18n"
-cp lmo/*.lmo "$ST/data/usr/share/luci/i18n/"
+# translation catalogs: standard LuCI path AND the legacy path/naming used
+# by Kwrt builds (/usr/lib/lua/luci/i18n/<shortname>.zh-cn.lmo)
+mkdir -p "$ST/data/usr/lib/lua/luci/i18n"
+cp lmo/luci-app-x735.zh-cn.lmo "$ST/data/usr/share/luci/i18n/"
+cp lmo/luci-app-x735.zh-cn.lmo "$ST/data/usr/lib/lua/luci/i18n/"
+cp lmo/luci-app-x735.zh-cn.lmo "$ST/data/usr/lib/lua/luci/i18n/x735.zh-cn.lmo"
 
 chmod 755 "$ST/data/etc/init.d/x735" "$ST/data/etc/uci-defaults/80_x735" \
           "$ST/data/etc/x735/x735-fan.sh" "$ST/data/etc/x735/xPWR.sh" \

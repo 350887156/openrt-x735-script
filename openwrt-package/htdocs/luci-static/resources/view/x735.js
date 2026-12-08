@@ -36,7 +36,7 @@ return view.extend({
 		var elTemp = E('span', {}, [ status && status.temp >= 0 ? '%.1f\u202f°C'.format(status.temp) : '-' ]);
 		var elDuty = E('span', {}, [ status && status.pwm && status.pwm.duty_pct != null ? '%d%%'.format(status.pwm.duty_pct) : '-' ]);
 		var elChip = E('span', {}, [ status && status.pwm ? '%s/%d (%s)'.format(status.pwm.chip, status.pwm.channel, status.pwm.present ? _('exported') : _('not exported')) : '-' ]);
-		var elFreq = E('span', {}, [ status && status.pwm && status.pwm.period > 0 ? '%.1f kHz'.format(1000000 / status.pwm.period / 1000) : '-' ]);
+		var elFreq = E('span', {}, [ status && status.pwm && status.pwm.period > 0 ? '%.1f kHz'.format(1000000000 / status.pwm.period / 1000) : '-' ]);
 		var elFan = E('span', {}, [ status && status.services && status.services.fan ? _('Running') : _('Stopped') ]);
 		var elPwr = E('span', {}, [ status && status.services && status.services.power ? _('Running') : _('Stopped') ]);
 		var elGpio = E('span', {}, [ status && status.gpio && status.gpio.state != null ? '%d (GPIO%d)'.format(status.gpio.state, status.gpio.shutdown_pin) : '-' ]);
@@ -73,7 +73,7 @@ return view.extend({
 					elChip.textContent = '%s/%d (%s)'.format(st.pwm.chip, st.pwm.channel, st.pwm.present ? _('exported') : _('not exported'));
 
 				if (st.pwm && st.pwm.period > 0)
-					elFreq.textContent = '%.1f kHz'.format(1000000 / st.pwm.period / 1000);
+					elFreq.textContent = '%.1f kHz'.format(1000000000 / st.pwm.period / 1000);
 
 				elFan.textContent = (st.services && st.services.fan) ? _('Running') : _('Stopped');
 				elPwr.textContent = (st.services && st.services.power) ? _('Running') : _('Stopped');
@@ -221,18 +221,26 @@ return view.extend({
 				E('legend', {}, [ _('Status') ]),
 				statusNode,
 				E('div', { 'class': 'cbi-page-actions', 'style': 'text-align:left' }, [ restartBtn ])
-			]),
-			m.render()
+			])
 		]);
 
-		return Promise.all([ node instanceof Promise ? node : Promise.resolve(node) ]).then(function(parts) {
-			return parts[0];
+		return m.render().then(function(formNode) {
+			node.appendChild(formNode);
+			return node;
 		});
 	},
 
 	handleSaveApply: function(ev, mode) {
-		return this.super('handleSaveApply', [ ev, mode ]).then(function() {
-			return fs.exec_direct('/etc/init.d/x735', [ 'restart' ]).catch(function(e) {
+		var self = this;
+
+		return Promise.resolve(
+			this.super('handleSaveApply', [ ev, mode ])
+		).catch(function(e) {
+			ui.addNotification(null, E('p', _('Save failed: %s').format(e.message ? e.message : e)), 'error');
+		}).then(function() {
+			return fs.exec_direct('/etc/init.d/x735', [ 'restart' ]).then(function() {
+				ui.addNotification(null, E('p', _('Configuration applied, services restarted')), 'info');
+			}).catch(function(e) {
 				ui.addNotification(null, E('p', _('Service restart failed: %s').format(e.message ? e.message : e)), 'error');
 			});
 		});

@@ -163,3 +163,9 @@ msgstr "占空比必须在 0-100 之间"
 
 msgid "Must be a number"
 msgstr "必须是数字"
+
+msgid "Save failed: %s"
+msgstr "保存失败：%s"
+
+msgid "Configuration applied, services restarted"
+msgstr "配置已应用，服务已重启"

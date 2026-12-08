@@ -56,7 +56,11 @@ define Package/luci-app-x735/install
 	$(INSTALL_DATA) ./root/usr/share/rpcd/acl.d/luci-app-x735.json $(1)/usr/share/rpcd/acl.d/
 	$(INSTALL_DATA) ./root/usr/share/rpcd/ucode/x735.uc $(1)/usr/share/rpcd/ucode/
 	$(INSTALL_DATA) ./htdocs/luci-static/resources/view/x735.js $(1)/www/luci-static/resources/view/
-	if [ -d ./lmo ]; then $(CP) ./lmo/*.lmo $(1)/usr/share/luci/i18n/; fi
+	if [ -d ./lmo ]; then \
+		$(CP) ./lmo/luci-app-x735.zh-cn.lmo $(1)/usr/share/luci/i18n/; \
+		$(CP) ./lmo/luci-app-x735.zh-cn.lmo $(1)/usr/lib/lua/luci/i18n/; \
+		$(CP) ./lmo/luci-app-x735.zh-cn.lmo $(1)/usr/lib/lua/luci/i18n/x735.zh-cn.lmo; \
+	fi
 endef
 
 $(eval $(call BuildPackage,luci-app-x735))

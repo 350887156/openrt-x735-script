@@ -39,3 +39,10 @@ start_service() {
 service_triggers() {
 	procd_add_reload_trigger x735
 }
+
+# called by procd when the uci reload trigger fires (uci commit x735);
+# the default reload is a no-op for procd instances, so restart explicitly
+reload_service() {
+	stop
+	start
+}

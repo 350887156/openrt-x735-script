@@ -157,3 +157,9 @@ msgstr ""
 
 msgid "Must be a number"
 msgstr ""
+
+msgid "Save failed: %s"
+msgstr ""
+
+msgid "Configuration applied, services restarted"
+msgstr ""
